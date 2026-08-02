@@ -40,3 +40,10 @@ Memory is allocated in blocks, where each block is a doubly linked list, with th
 |--------------------------------------------- arena size -----------------------------------------|
                                 |---- block size-------|
 ```
+
+### Sub-Arena Creation
+
+Calling `MemArena_AllocSubArena()` will create a `MemArena_t` inside of an existing arena, and initialize its contents. When using this allocation method, it's important to use `MemArena_Free()` when disposing, and NOT call `MemArena_Destroy()`.
+
+### Memory Freeing
+
