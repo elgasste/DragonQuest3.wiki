@@ -1,0 +1,1 @@
+Welcome to the DragonQuest3 wiki!
