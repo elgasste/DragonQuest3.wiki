@@ -16,9 +16,27 @@ In lieu of regular system memory allocations, this game uses a memory arena. In 
 Calling `MemArena_Create( MemArena_t** pArena, size_t size )` will allocate a block of memory on the heap of the exact specified size. `*pArena` will point to the start of the arena, and `size` is the total size of the arena, including the size of the `MemArena_t` struct).
 
 ```
-|--------------------------------------------------------------------------------------------|
-| MemArena_t |~~~~~~~~~~~~~~~~~~~~~~~~~~~ (free space) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
-|--------------------------------------------------------------------------------------------|
+|--------------------------------------------------------------------------------------------------|
+| MemArena_t |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ (free space) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+|--------------------------------------------------------------------------------------------------|
 
-|----------------------------------------- arena size ---------------------------------------|
+|--------------------------------------------- arena size -----------------------------------------|
+```
+
+### Memory Allocation
+
+Memory is allocated in blocks, where each block is a doubly linked list, with the parent `MemArena_t` object having a pointer to the first and last blocks. This allows us to allocate memory in two ways:
+
+- Appending (fast): if there's enough memory after the last block, we create a new block immediately.
+- Inserting (slower): we iterate through the fragmented memory and insert a new block in the first available space.
+
+`MemArenaBlock_t` is a little different than `MemArena_t` where `size` is concerned, in that `MemArenaBlock_t.size` does NOT include the size of the `MemArenaBlock_t` struct:
+
+```
+|--------------------------------------------------------------------------------------------------|
+| MemArena_t | MemArena_block_t |    block memory      |~~~~~~~~~~~~~~~ free space ~~~~~~~~~~~~~~~~|
+|--------------------------------------------------------------------------------------------------|
+
+|--------------------------------------------- arena size -----------------------------------------|
+                                |---- block size-------|
 ```
