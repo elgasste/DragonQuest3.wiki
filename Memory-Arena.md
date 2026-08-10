@@ -48,3 +48,16 @@ Calling `MemArena_AllocSubArena()` will create a `MemArena_t` inside of an exist
 ### Memory Freeing
 
 Calling `MemArena_Free()` will adjust the `prev` and `next` pointers of the given memory. Freeing a block of memory doesn't change the contents of the memory at all, it just "forgets" it by setting its `next->prev` block to be the same as its `prev`, and setting it's `prev->next` block to be its `next`. It also checks and adjusts the values of the memory arena's `firstBlock` and `lastBlock` parameters.
+
+### Memory Stats
+
+Calling `MemArena_GetStats()` will give you a screenshot of the memory arena's current usage. Details include:
+
+- `totalAllocatedBlocks`: how many blocks are currently allocated and in use
+- `totalAllocatedSpace`: how much space (in bytes) is currently allocated and in use
+- `largestAllocatedBlock`: the largest block (in bytes) that is currently allocated and in use
+- `largestAvailableBlock`: the largest block (in bytes) that can possibly be allocated
+- `totalUnallocatedSpace`: all available space that is currently unallocated
+- `totalFragments`: all spaces that have been freed between allocated blocks
+- `totalFragmentedSpace`: total space (in bytes) of all the fragments
+- `totalUnusableSpace`: total of all the fragments that are smaller than the size of `MemArenaBlock_t`
