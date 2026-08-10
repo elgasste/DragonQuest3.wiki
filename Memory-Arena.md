@@ -47,4 +47,4 @@ Calling `MemArena_AllocSubArena()` will create a `MemArena_t` inside of an exist
 
 ### Memory Freeing
 
-Calling `MemArena_Free()` will adjust the `prev` and `next` pointers of the given memory, and potentially adjust the `firstBlock` and/or `lastBlock` of the memory arena itself. Freeing a block of memory doesn't change the contents of the memory at all, it just "forgets" it by setting its `next` block to be the same as its `prev`, and setting it's `prev` block to be its `next`.
+Calling `MemArena_Free()` will adjust the `prev` and `next` pointers of the given memory, and potentially adjust the `firstBlock` and/or `lastBlock` of the memory arena itself. Freeing a block of memory doesn't change the contents of the memory at all, it just "forgets" it by setting its `next->prev` block to be the same as its `prev`, and setting it's `prev->next` block to be its `next`.
