@@ -1,7 +1,3 @@
-# Memory Arena Breakdown
-
-## Overview
-
 In lieu of regular system memory allocations, this game uses a memory arena. In general, this means:
 
 - We grab a big chunk of memory from the heap as soon as the game starts.
