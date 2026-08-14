@@ -41,10 +41,6 @@ Memory is allocated in blocks, where each block is a doubly linked list, with th
                                 |---- block size-------|
 ```
 
-### Sub-Arena Creation
-
-Calling `MemArena_AllocSubArena()` will create a `MemArena_t` inside of an existing arena, and initialize its contents. When using this allocation method, it's important to use `MemArena_Free()` when disposing, and NOT call `MemArena_Destroy()`.
-
 ### Memory Freeing
 
 Calling `MemArena_Free()` will adjust the `prev` and `next` pointers of the given memory. Freeing a block of memory doesn't change the contents of the memory at all, it just "forgets" it by setting its `next->prev` block to be the same as its `prev`, and setting it's `prev->next` block to be its `next`. It also checks and adjusts the values of the memory arena's `firstBlock` and `lastBlock` parameters.
