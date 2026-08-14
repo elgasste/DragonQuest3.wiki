@@ -1,5 +1,3 @@
-# Game Data File Breakdown
-
 All the game data is contained in a single file, currently called `data.dw3d`. It's a binary file that should exist in the same folder as the game's executable, and contains a header section with a number of "chunks" immediately following.
 
 ## Header
