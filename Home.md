@@ -1,4 +1,4 @@
-Dragon Quest 3 in C!
+Dragon Quest 3 written in C99!
 
 ## Table of Contents
 
