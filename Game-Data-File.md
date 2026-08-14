@@ -4,15 +4,16 @@ All the game data is contained in a single file, currently called `data.dw3d`. I
 
 ## Header
 
-The first part of the file is a `GameDataHeader_t` struct, which has the following parameters, in order:
+The top of the file is laid out as such:
 
 - 4 bytes that should always be "DW3D".
 - 3 bytes for a `GameDataVersion_t` struct containing major, minor, and maintenance version numbers, which must match the values in `version.h` for the game to run.
 - 4 bytes (i32) defining the file offset for the tile texture set data
 - 4 bytes (I32) defining the file offset for the tile maps data
+
 ## Data Chunks
 
-The game data header points to various file offsets that should contain the following chunks:
+The game data header points to the following data chunks:
 
 ### Tile Texture Set
 
@@ -20,7 +21,8 @@ The first part of this chunk is a `TileTextureSet_t` struct, which contains the 
 
 ### Tile Maps
 
-The first 32 bits of this chunk are a `u32` declaring how many tile maps will follow. Then, starting immediately after, the data is laid out as follows for each tile map:
+- 4 bytes (u32) declaring how many tile maps are present
+- A collection of `GameDataTileMapFileOffset_t` objects, one for each tile map.
 
 - The first part of each section is `TileMap_t` struct, which contains an ID, width, height, etc.
 - Immediately following the struct, several `Tile_t` structs should be expected, based on the tile map's width and height.
