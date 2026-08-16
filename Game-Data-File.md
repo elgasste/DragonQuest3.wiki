@@ -31,7 +31,7 @@ The beginning of this chunk has two parts:
 - 4 bytes (u32) defining how many tile maps are present.
 - A collection of `GameDataTileMapFileOffset_t` objects, one for each tile map. Each offset contains two values:
    - tile map ID (u32).
-   - file offset (i32). (note that this is the overall file offset, it is not relative to the chunk offset)
+   - chunk offset (i32). (this is relative to the beginning of the tile maps chunk)
 
 Immediately following this are the tile maps themselves, each of which consists of two parts:
 
