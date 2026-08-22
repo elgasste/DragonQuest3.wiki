@@ -1,4 +1,4 @@
-TODO: finish this
+TODO: finish this page
 
 This project makes use of an opaque module framework, which is kind of like a pseudo-OOP way of writing C code.
 
