@@ -9,7 +9,7 @@ In lieu of regular system memory allocations, this game uses a memory arena. In 
 
 ### Arena Creation
 
-Calling `MemArena_Create( size_t size )` will allocate a block of memory on the heap of the exact specified size. The resulting `MemArena_t*` will point to the start of the arena, and `size` is the total size of the arena, including the size of the `MemArena_t` struct).
+Calling `MemArena_Create( size_t size )` will allocate a block of memory on the heap of the exact specified size. The resulting `MemArena_t*` will point to the start of the arena, and `size` is the total size of the arena, including the size of the `MemArena_t` struct.
 
 ```
 |--------------------------------------------------------------------------------------------------|
