@@ -29,7 +29,7 @@ The first part of this chunk is a `TileTextureSet_t` struct, which contains the 
 The beginning of this chunk has two parts:
 
 - 4 bytes (u32) defining how many tile maps are present.
-- A collection of `GameDataTileMapFileOffset_t` objects, one for each tile map. Each offset contains two values:
+- A collection of `GameDataObjectOffset_t` objects, one for each tile map. Each offset contains two values:
    - tile map ID (u32).
    - chunk offset (i32). (this is relative to the beginning of the tile maps chunk)
 
