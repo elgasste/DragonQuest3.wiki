@@ -4,5 +4,6 @@ Dragon Quest 3 written in C99!
 
 ### General Information
 
+- [Platform Layer](https://github.com/elgasste/DragonQuest3/wiki/Platform-Layer)
 - [Memory Arena](https://github.com/elgasste/DragonQuest3/wiki/Memory-Arena)
 - [Game Data File](https://github.com/elgasste/DragonQuest3/wiki/Game-Data-File)
