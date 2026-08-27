@@ -36,9 +36,9 @@ The first 16 bytes of this chunk is an `ActiveSpriteTextureSet_t` struct, which 
 - 4 bytes for a pointer to the texture pixels (u32*).
    - Note that although this parameter exists in the game data file, its value is not used by the game. It exists here simply for ease of reading the game data directly into an `ActiveSpriteTextureSet_t` struct.
 
-Immediately following is the raw pixel data for the textures, which is loaded 32 bits (u32) at a time into the `textures` parameter of the struct. The textures are loaded in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if `Direction_Left` is zero, then the first part of each texture will be interpreted as the left-facing sprite. Then if `Direction_Up` is 1, the next part of the texture will be interpreted as the upward-facing sprite, etc.
+Immediately following is the raw pixel data for the textures, which is loaded 32 bits (u32) at a time into the `textures` parameter of the struct. The textures are loaded as a series of directional textures in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if zero is `Direction_Left`, then the first directional texture will be loaded as left-facing. Then if 1 is `Direction_Up`, the next directional texture will be loaded as upward-facing, etc.
 
-Each directional sprite will be loaded as a series of frames, based on the frame count. For example, if there are 2 frames, and the frame size is 16, each directional sprite will contain `2 * (16 * 16)`, or 512 pixels. And if there are four directions, each texture will contain `4 * 2` directional sprites, for a total of `8 * 512`, or 4096 pixels per texture.
+Each directional texture is loaded as a series of frames, based on the frame count. For example, if there are 2 frames, and the frame size is 16, each directional texture will contain `2 * (16 * 16)`, or 512 pixels. And if there are four directions, each overall sprite texture will contain `4 * 2` directional textures, for a total of `8 * 512`, or 4096 pixels per sprite texture.
 
 ### Tile Maps
 
