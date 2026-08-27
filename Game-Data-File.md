@@ -5,36 +5,40 @@ All the game data is contained in a single file, currently called `data.dw3d`. I
 The beginning of the file should have the following contents, in order:
 
 - 4 bytes containing the "magic number", which should always be "DW3D".
-- 3 bytes for a `GameDataVersion_t` struct containing major, minor, and maintenance version numbers, which must match the values in `version.h` for the game to run.
-- Enough bytes for a `GameDataFileOffsets_t` struct, which contains the file offset for each data chunk.
+- 3 bytes for a `GameDataVersion_t` struct containing major, minor, and maintenance version numbers (all u8s, in that order), which must match the values in `version.h` for the game to run.
+- 12 bytes for a `GameDataFileOffsets_t` struct, which contains the file offset for each data chunk.
+   - 4 bytes for the tile texture set file offset (i32).
+   - 4 bytes for the active sprite texture set file offset (i32).
+   - 4 bytes for the tile maps file offset (i32).
 
 ## Data Chunks
 
-These chunks can be in any arbitrary order in the file, with the beginning of each chunk defined in the file header.
+These chunks can be in any arbitrary order in the file, with the beginning of each chunk defined in the file header's offsets struct.
 
 ### Tile Texture Set
 
-The first part of this chunk is a `TileTextureSet_t` struct, which contains the number of textures and the size of a tile. Immediately following this struct is the raw pixel data for the textures, which is loaded 32 bits at a time into the `textures` parameter of the struct.
+The first 12 bytes of this chunk is a `TileTextureSet_t` struct, which contains details about the texture set.
 
-- The first section is a `TileTextureSet_t` struct, containing these values:
-   - texture count (u32).
-   - tile size (u32).
-   - pointer to textures (u32*, unused).
-- The section immediately following this is a series of pixels (each u32), the size of which depends on the texture count and tile size.
-   - the number of pixels is the square size of a tile (tile size * tile size) times the number of tiles.
+- 4 bytes for the number of textures in the set (u32).
+- 4 bytes for the size of a tile (tiles are square, so this is the number of pixels both wide and tall) (u32).
+- 4 bytes for a pointer to the texture pixels (u32*).
+   - Note that although this parameter exists in the game data file, its value is not used by the game. It exists here simply for ease of reading the game data directly into a `TileTextureSet_t` struct.
+
+Immediately following is the raw pixel data for the textures, which is loaded 32 bits (u32) at a time into the `textures` parameter of the struct. The number of pixels to be read should be the square of the tile size multiplied by the texture count. For example, if there are 8 tiles, and the tile size is 16, there will be `8 * (16 * 16)`, or 2048 pixels. Each pixel is 4 bytes, so this entire section will be 8192 bytes long.
 
 ### Active Sprite Texture Set
 
-Similar to the tile texture set chunk, the first part is an `ActiveSpriteTextureSet_t` struct, which contains the number of active sprites, the size of an individual sprite frame, and the number of frames in a sprite. Immediately following this struct is the raw pixel data for the textures, which is loaded 32 bits at a time into the `textures` parameter of the struct.
+The first 16 bytes of this chunk is an `ActiveSpriteTextureSet_t` struct, which contains details about the texture set.
 
-- The first section is an `ActiveSpriteTextureSet_t` struct, containing these values:
-   - active sprite count (u32).
-   - frame size (u32).
-   - frame count (u32).
-   - pointer to textures (u32*, unused).
-- The section immediately following this is a series of pixels (each u32) for each sprite, the size of which depends on the active sprite count, frame size, and frame count.
-   - each sprite has four sets of frames, one for each direction, going in this order: left, up, right, down.
-   - each direction has a series of pixels for each frame, the number of pixels in each frame being (frame size * frame size).
+- 4 bytes for the number of textures in the set (u32).
+- 4 bytes for the size of a single frame (frames are square, so this is the number of pixels both wide and tall) (u32).
+- 4 bytes for the number of frames in each direction (u32).
+- 4 bytes for a pointer to the texture pixels (u32*).
+   - Note that although this parameter exists in the game data file, its value is not used by the game. It exists here simply for ease of reading the game data directly into an `ActiveSpriteTextureSet_t` struct.
+
+Immediately following is the raw pixel data for the textures, which is loaded 32 bits (u32) at a time into the `textures` parameter of the struct. The textures are loaded in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if `Direction_Left` is zero, then the first part of each texture will be interpreted as the left-facing sprite. Then if `Direction_Up` is 1, the next part of the texture will be interpreted as the upward-facing sprite.
+
+Each directional sprite will be loaded as a series of frames, based on the frame count. For example, if there are 2 frames, and the frame size is 16, each directional sprite will contain `2 * (16 * 16)`, or 512 pixels. And if there are four directions, each texture will contain `4 * 2` directional sprites, for a total of `8 * 512`, or 4096 pixels per texture.
 
 ### Tile Maps
 
@@ -43,11 +47,16 @@ The beginning of this chunk has two parts:
 - 4 bytes (u32) defining how many tile maps are present.
 - A collection of `GameDataObjectOffset_t` objects, one for each tile map. Each offset contains two values:
    - tile map ID (u32).
-   - chunk offset (i32). (this is relative to the beginning of the tile maps chunk)
+   - file offset for the tile maps (i32). (this is relative to the beginning of the tile maps chunk)
 
 Immediately following this are the tile maps themselves, each of which consists of two parts:
 
-- A `TileMap_t` struct, which (among other data) contains an ID and the number of expected tiles.
-- A collection of `Tile_t` structs, the number of which depends on the width and height of the `TileMap_t` struct.
-
-Note that the tile maps don't necessarily need to immediately follow the tile maps chunk header, since we use an offset table to look them up.
+- 20 bytes for a `TileMapData_t` struct.
+   - 4 bytes for the tile map ID (u32).
+   - 4 bytes for the number of tiles on the X axis (u32).
+   - 4 bytes for the number of tiles on the Y axis (u32).
+   - 4 bytes for a flag defining whether the tile map wraps around (b32).
+   - 4 bytes for a pointer to the tile map's tiles (u32*).
+      - Note that although this parameter exists in the game data file, its value is not used by the game. It exists here simply for ease of reading the game data directly into an `TileMapData_t` struct.
+- A collection of 4-byte `Tile_t` structs, the number of which depends on the width and height of the `TileMap_t` struct.
+   - 4 bytes for the tile's texture index (u32).
