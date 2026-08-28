@@ -4,6 +4,8 @@ Dragon Quest 3 written in C99!
 
 ### Building
 
+This project is currently only able to build in Windows, here's how:
+
 - [Windows](https://github.com/elgasste/DragonQuest3/wiki/Building-In-Windows)
 
 ### General Information
