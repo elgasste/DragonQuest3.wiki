@@ -2,6 +2,10 @@ Dragon Quest 3 written in C99!
 
 ## Table of Contents
 
+### Building
+
+- [Windows](https://github.com/elgasste/DragonQuest3/wiki/Windows)
+
 ### General Information
 
 - [Platform Layer](https://github.com/elgasste/DragonQuest3/wiki/Platform-Layer)
