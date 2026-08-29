@@ -48,12 +48,18 @@ The beginning of this chunk has two parts:
    - 4 bytes for the tile map ID (u32)
    - 4 bytes for the chunk offset (i32)
 
-Immediately following this are the tile maps themselves, each of which consists of two parts:
+Immediately following this are the tile maps themselves, each of which consists of three parts:
 
-- 16 bytes for info about the tile map:
-   - 4 bytes for the tile map ID (u32).
-   - 4 bytes for the number of tiles on the X axis (u32).
-   - 4 bytes for the number of tiles on the Y axis (u32).
-   - 4 bytes for a flag defining whether the tile map wraps around (b32).
-- A series of 4-byte tiles, the number of which depends on the tile counts for the X and Y axes.
-   - 4 bytes for the tile's texture index (u32).
+- 20 bytes for info about the tile map:
+   - 4 bytes for the tile map ID (u32)
+   - 4 bytes for the number of tiles on the X axis (u32)
+   - 4 bytes for the number of tiles on the Y axis (u32)
+   - 4 bytes for a flag defining whether the tile map wraps around (b32)
+   - 4 bytes for the number of portals (u32)
+- A series of 8-byte tiles, the number of which depends on the tile counts for the X and Y axes
+   - 4 bytes for the tile's texture index (u32)
+   - 4 bytes for a flag telling whether the tile is passable (b32)
+- A series of 12-byte tiles, the number of which depends on the portal count
+   - 4 bytes for the source tile index (u32)
+   - 4 bytes for the destination tile map ID (u32)
+   - 4 bytes for the destination tile index (u32)
