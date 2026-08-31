@@ -8,6 +8,10 @@ This project is currently only able to build in Windows, here's how:
 
 - [Windows](https://github.com/elgasste/DragonQuest3/wiki/Building-In-Windows)
 
+### Controls
+
+- [Windows](https://github.com/elgasste/DragonQuest3/wiki/Key-Bindings)
+
 ### General Information
 
 - [Platform Layer](https://github.com/elgasste/DragonQuest3/wiki/Platform-Layer)
