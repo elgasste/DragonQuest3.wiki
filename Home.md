@@ -10,6 +10,8 @@ This project is currently only able to build in Windows, here's how:
 
 ### Controls
 
+Again, this project is currently only able to build in Windows, so here's the Windows controls:
+
 - [Windows](https://github.com/elgasste/DragonQuest3/wiki/Key-Bindings)
 
 ### General Information
