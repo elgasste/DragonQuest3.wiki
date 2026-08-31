@@ -1,5 +1,3 @@
-## Windows
-
 # Controller Buttons
 
 The following NES controller buttons are mapped to the following keys:
