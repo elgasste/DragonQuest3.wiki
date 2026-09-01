@@ -59,7 +59,7 @@ Immediately following this are the tile maps themselves, each of which consists 
 - A series of 8-byte tiles, the number of which depends on the tile counts for the X and Y axes
    - 4 bytes for the tile's texture index (u32)
    - 4 bytes for a flag telling whether the tile is passable (b32)
-- A series of 12-byte tiles, the number of which depends on the portal count
+- A series of 12-byte portals, the number of which depends on the portal count
    - 4 bytes for the source tile index (u32)
    - 4 bytes for the destination tile map ID (u32)
    - 4 bytes for the destination tile index (u32)
