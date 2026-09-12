@@ -64,7 +64,7 @@ Immediately following this are the tile maps themselves, each of which consists 
    - 4 bytes for the source tile index (u32)
    - 4 bytes for the destination tile map ID (u32)
    - 4 bytes for the destination tile index (u32)
-- A series of 128-byte non-player characters, the number of which depends on the count
+- A series of 128-byte non-player characters, the number of which depends on the non-player character count
    - 4 bytes for the map tile index (u32)
    - 4 bytes for the NPC width (i32)
    - 4 bytes for the NPC height (i32)
