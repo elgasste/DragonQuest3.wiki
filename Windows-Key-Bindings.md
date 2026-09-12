@@ -16,8 +16,8 @@ These keys are bound to the following operations:
 - `F8`: toggle the diagnostics view.
 - `ctrl + s + up-arrow`: increase the graphics scale in increments of 0.5x, up to 4.0x.
 - `ctrl + s + down-arrow`: decrease the graphics scale in increments of 0.5x, down to 0.5x.
-- `ctrl + f + up-arrow`: increase the game's frame rate in increments of 15 FPS, up to 120 FPS.
-- `ctrl + f + down-arrow`: decrease the game's frame rate in increments of 15 FPS, down to 15 FPS.
+- `ctrl + f + up-arrow`: increase the game's frame rate in increments of 30 FPS, up to 120 FPS.
+- `ctrl + f + down-arrow`: decrease the game's frame rate in increments of 30 FPS, down to 30 FPS.
 - `1`: toggle no-clip mode
 - `2`: toggle showing entity hit boxes
 - `3`: toggle fast movement
