@@ -8,21 +8,14 @@ The following NES controller buttons are mapped to the following keys:
 - NES Select: keyboard Shift
 - NES D-Pad: keyboard Arrow Keys
 
-# Debug Keys
+# Diagnostics Window
 
-These keys are bound to the following operations:
+Pressing F8 toggles the diagnostics window, which offers some useful information, as well as some debug settings:
 
-- `ctrl + m`: prints the current memory usage to the log file.
-- `F8`: toggle the diagnostics view.
-- `ctrl + s + up-arrow`: increase the graphics scale in increments of 0.5x, up to 4.0x.
-- `ctrl + s + down-arrow`: decrease the graphics scale in increments of 0.5x, down to 0.5x.
-- `ctrl + f + up-arrow`: increase the game's frame rate in increments of 30 FPS, up to 120 FPS.
-- `ctrl + f + down-arrow`: decrease the game's frame rate in increments of 30 FPS, down to 30 FPS.
-- `1`: toggle no-clip mode
-- `2`: toggle showing entity hit boxes
-- `3`: toggle fast movement
-
-The default values for these settings are as follows:
-
-- Graphics scale: 2.0
-- Frame Rate: 60 FPS
+- Target Frame Rate: this defaults to 60 FPS, but can be changed in increments of 30 for a minimum of 30 FPS to a maximum of 120 FPS.
+- Graphics Scale: this defaults to 2.0, but can be changed in increments of 0.5 for a minimum of 1.0 to a maximum of 4.0.
+- Enable No-Clip: this toggles no-clip mode, which allows the player to walk through solid objects (although the map edges are hard boundaries).
+- Show Hit Boxes: this allows you to view all entity hit boxes, which is useful for checking collision detection.
+- Enable Fast Movement: this allows the player to bypass normal tile speed parameters and move very fast, which is useful for getting to a specific location very quickly.
+- Reset Debug Flags: this shuts off all the debug flags and essentially returns the game to "normal".
+- Dump Memory Stats: this writes a detailed description of the memory arena status, which is useful for debugging possible memory leaks or other discrepancies.
