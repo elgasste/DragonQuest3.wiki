@@ -19,3 +19,9 @@ Pressing F8 toggles the diagnostics window, which offers some useful information
 - Enable Fast Movement: this allows the player to bypass normal tile speed parameters and move very fast, which is useful for getting to a specific location very quickly.
 - Reset Debug Flags: this shuts off all the debug flags and essentially returns the game to "normal".
 - Dump Memory Stats: this writes a detailed description of the memory arena status, which is useful for debugging possible memory leaks or other discrepancies.
+
+There are also some additional shortcut keys that trigger debug flags (these can be pressed either on the number keys or the numpad):
+
+- `1`: toggles no-clip mode
+- `2`: toggles hit boxes
+- `3`: toggles fast movement
