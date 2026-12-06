@@ -12,6 +12,7 @@ The beginning of the file should have the following contents, in order:
 - 12 bytes for the file offsets that point to each chunk.
    - 4 bytes for the tile texture set file offset (i32)
    - 4 bytes for the active sprite texture set file offset (i32)
+   - 4 bytes for the startup info file offset (i32)
    - 4 bytes for the tile maps file offset (i32)
 
 ## Data Chunks
@@ -38,6 +39,22 @@ The first 12 bytes of this chunk contains details about the texture set.
 Immediately following is the raw pixel data for the textures. Each pixel is a 32-bit unsigned value, and the textures are listed as a series of sub-textures in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if zero is `Direction_Left`, then the first sub-texture will be loaded as left-facing. Then if 1 is `Direction_Up`, the next sub-texture will be loaded as upward-facing, etc.
 
 Each sub-texture is listed as a series of frames, based on the frame count. For example, if there are 2 frames, and the frame size is 16, each sub-texture will contain `2 * (16 * 16)`, or 512 pixels. And if there are four directions, each sprite texture will contain `4 * 2` sub-textures, for a total of `8 * 512`, or 4096 pixels per sprite texture.
+
+### Startup Info
+
+This entire chunk is 40 bytes, and contains data about how things should be arranged when the game starts up.
+
+- 4 bytes (u32) for the number of players in the party.
+- 4 bytes (i32) for the player's sprite width in pixels.
+- 4 bytes (i32) for the player's sprite height in pixels.
+- 4 bytes (i32) for the player's sprite offset on the X-axis in pixels.
+- 4 bytes (i32) for the player's sprite offset on the Y-axis in pixels.
+
+- 4 bytes (u32) for the ID of the tile map the player should start on.
+- 4 bytes (u32) for the tile index of the tile map the player should start on.
+- 4 bytes (enum) for the direction the player should be facing at the start.
+- 4 bytes (b32) for whether it's AM or PM at the start.
+- 4 bytes (r32) for the starting daylight factor.
 
 ### Tile Maps
 
