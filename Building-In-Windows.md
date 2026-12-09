@@ -11,7 +11,7 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
 
 ```
 {
-  "version": "0.2.0",
+  "version": "1.0.0",
   "configurations": [
     {
       "name": "Debug DragonQuest3",
@@ -39,7 +39,7 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
 
 ```
 {
-  "version": "2.0.0",
+  "version": "1.0.0",
   "tasks": [
     {
       "label": "build DragonQuest3",
