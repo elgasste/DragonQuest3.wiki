@@ -39,6 +39,8 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
 }
 ```
 
+### tasks.json
+
 ```
 {
   "version": "2.0.0",
