@@ -9,6 +9,8 @@ Once these are installed, you can select a CMake compiler kit by opening the com
 
 The next step is creating a `launch.json` file in the `.vscode` directory in the project's root folder. This will allow you to easily launch a debugger, here's an example of a `launch.json` file, with an accompanying `tasks.json` file (this will ensure the project is built every time you try to debug):
 
+### launch.json
+
 ```
 {
   "version": "0.2.0",
