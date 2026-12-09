@@ -23,7 +23,7 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "stopAtEntry": false,
-      "preLaunchTask": "build DragonQuest3"
+      "preLaunchTask": "build DragonQuest3 Debug"
     },
     {
       "name": "Release DragonQuest3",
@@ -46,7 +46,7 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "build DragonQuest3",
+      "label": "build DragonQuest3 Debug",
       "type": "shell",
       "command": "cmake",
       "args": [
