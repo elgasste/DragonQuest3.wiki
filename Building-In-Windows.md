@@ -22,6 +22,16 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
       "console": "integratedTerminal",
       "stopAtEntry": false,
       "preLaunchTask": "build DragonQuest3"
+    },
+    {
+      "name": "Release DragonQuest3",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/Release/DragonQuest3.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "preLaunchTask": "build DragonQuest3 Release"
     }
   ]
 }
@@ -49,6 +59,23 @@ The next step is creating a `launch.json` file in the `.vscode` directory in the
       "group": {
         "kind": "build",
         "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build DragonQuest3 Release",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/build",
+        "--config",
+        "Release",
+        "--target",
+        "DragonQuest3"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": "$msCompile"
     }
