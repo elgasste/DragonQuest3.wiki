@@ -69,8 +69,9 @@ The beginning of this chunk has two parts:
 
 Immediately following this are the tile maps themselves, each of which consists of three parts:
 
-- 24 bytes for info about the tile map:
+- 40 bytes for info about the tile map:
    - 4 bytes for the tile map ID (u32)
+   - 16 bytes for the tile map name (char)
    - 4 bytes for the number of tiles on the X axis (u32)
    - 4 bytes for the number of tiles on the Y axis (u32)
    - 4 bytes for the number of portals (u32)
