@@ -30,14 +30,15 @@ Immediately following is the raw pixel data for the textures. Each pixel is a 32
 
 ### Active Sprite Texture Set
 
-The first 20 bytes of this chunk contains details about the texture set.
+The first 12 bytes of this chunk contains details about the texture set.
 
-- 8 bytes for the name of the sprite texture (char)
 - 4 bytes for the number of textures in the set (u32)
 - 4 bytes for the size of a single frame (frames are square, so this is the number of pixels both wide and tall) (u32)
 - 4 bytes for the number of frames in each direction (u32)
 
-Immediately following is the raw pixel data for the textures. Each pixel is a 32-bit unsigned value, and the textures are listed as a series of sub-textures in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if zero is `Direction_Left`, then the first sub-texture will be loaded as left-facing. Then if 1 is `Direction_Up`, the next sub-texture will be loaded as upward-facing, etc.
+Immediately following is a collection of textures, each one starting with 8 bytes for the name of the texture (it will always be 8 bytes, using null characters for blank spaces)
+
+After the name will be the raw pixel data for the textures. Each pixel is a 32-bit unsigned value, and the textures are listed as a series of sub-textures in a specific order based on the `Direction_t` enum, from zero to `Direction_Count`. For example, if zero is `Direction_Left`, then the first sub-texture will be loaded as left-facing. Then if 1 is `Direction_Up`, the next sub-texture will be loaded as upward-facing, etc.
 
 Each sub-texture is listed as a series of frames, based on the frame count. For example, if there are 2 frames, and the frame size is 16, each sub-texture will contain `2 * (16 * 16)`, or 512 pixels. And if there are four directions, each sprite texture will contain `4 * 2` sub-textures, for a total of `8 * 512`, or 4096 pixels per sprite texture.
 
