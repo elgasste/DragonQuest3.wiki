@@ -30,8 +30,9 @@ Immediately following is the raw pixel data for the textures. Each pixel is a 32
 
 ### Active Sprite Texture Set
 
-The first 12 bytes of this chunk contains details about the texture set.
+The first 20 bytes of this chunk contains details about the texture set.
 
+- 8 bytes for the name of the sprite texture (char)
 - 4 bytes for the number of textures in the set (u32)
 - 4 bytes for the size of a single frame (frames are square, so this is the number of pixels both wide and tall) (u32)
 - 4 bytes for the number of frames in each direction (u32)
